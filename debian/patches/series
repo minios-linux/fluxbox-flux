@@ -6,3 +6,4 @@ replace_FbRootWindow_depth_with_maxDepth.patch
 fluxbox-flux.patch
 ewmh-partial-struts.patch
 toolbar-head-menu-lifetime.patch
+fluxbox-close-frame.diff

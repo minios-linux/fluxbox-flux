@@ -1,0 +1,16 @@
+Description: Preserve the complete frame for close animations
+Origin: https://github.com/Tomas-M/linux-live/commit/5440d25
+Forwarded: no
+--- a/src/Window.cc
++++ b/src/Window.cc
+@@ -696,6 +696,10 @@
+     if (client.fbwindow() != this || numClients() == 0)
+         return false;
+ 
++    // Freeze the complete frame before dismantling its final title tab.
++    if (numClients() == 1)
++        frame().hide();
++
+ 
+     fbdbg<<"("<<__FUNCTION__<<")["<<this<<"]"<<endl;
+ 
